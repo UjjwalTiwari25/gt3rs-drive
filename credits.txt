@@ -1,0 +1,5 @@
+GT3 RS: sunset drive. Fan project, not connected with Porsche.
+
+Car, city and driver were made for this page in Blender. The driver's body started from the MPFB human generator (makehumancommunity.org, CC0).
+Sky and surface pictures: polyhaven.org (CC0).
+Libraries: three.js and Rapier, see licenses.md. The model decoder is part of meshoptimizer, Copyright (C) 2016-2026 Arseny Kapoulkine, MIT License (same terms as three.js).

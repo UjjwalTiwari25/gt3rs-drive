@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#14110f">
+  <title>GT3 RS: sunset drive</title>
+  <meta name="description" content="A black 911 GT3 RS you can walk around, unlock with a remote key, drive and drift through a small city at sunset.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GT3 RS: sunset drive">
+  <meta property="og:description" content="Unlock a black 911 GT3 RS with its remote key, get in and drift through a small city at sunset. Fan project, not connected with Porsche.">
+  <meta property="og:url" content="https://ujjwaltiwari25.github.io/gt3rs-drive/">
+  <meta property="og:image" content="https://ujjwaltiwari25.github.io/gt3rs-drive/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110f'/%3E%3Cpath d='M4 20c1-4 4-5 8-6 3-3 9-3 12 0 3 1 4 3 4 6H4z' fill='%23f0b400'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-C4qgmfNs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dpl-bcJa.css">
+</head>
+<body>
+  <canvas id="view" aria-label="3D view of the car. Drag to look around, scroll to zoom."></canvas>
+
+  <div id="loading" role="status"><div class="bar"><i id="bar"></i></div><p id="loadtext">Loading the car</p></div>
+
+  <nav id="views" aria-label="Camera">
+    <button data-view="orbit" aria-pressed="true">Orbit</button>
+    <button data-view="chase" aria-pressed="false">Chase</button>
+    <button data-view="seat" aria-pressed="false" aria-label="Driver's seat"><span class="long">Driver's seat</span><span class="short">Seat</span></button>
+    <button data-view="drone" aria-pressed="false">Drone</button>
+    <button data-view="low" aria-pressed="false" aria-label="Drift cam"><span class="long">Drift cam</span><span class="short">Low</span></button>
+    <button id="reset" aria-label="Put the car back at the start" title="Put the car back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13a7.7 7.7 0 1 0 2.3-6.6L4 9M4 4v5h5"/></svg></button>
+    <button id="mute" aria-pressed="false" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
+  </nav>
+
+  <section id="dash" aria-label="Speed and drift">
+    <div class="speed"><b id="kmh">0</b><span>km/h</span></div>
+    <div class="gear"><b id="gear">P</b><i id="revs"><i></i></i></div>
+    <div class="drift"><b id="angle">0°</b><span id="driftlabel">drift angle</span></div>
+    <div class="score"><b id="score">0</b><span>best <em id="best">0</em></span></div>
+    <p id="note">Fan project, not connected with Porsche</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <aside id="key" aria-label="Remote key">
+    <button id="fold" aria-expanded="true" aria-controls="keybody" aria-label="Hide the remote key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div id="keybody">
+      <i class="led" id="led"></i>
+      <div class="pair lock">
+        <button data-key="unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>Unlock</button>
+        <button data-key="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Lock</button>
+      </div>
+      <div class="car">
+        <button data-key="doorL" aria-pressed="false">Left door</button>
+        <svg viewBox="0 0 60 116" aria-hidden="true"><path d="M30 3c12 0 19 4 21 15 1 9 0 16 1 26 1 11 2 19 1 34-1 20-4 34-23 34S8 98 7 78c-1-15 0-23 1-34 1-10 0-17 1-26C11 7 18 3 30 3z"/><path d="M14 40c8-5 24-5 32 0l-4 12c-6-3-18-3-24 0zM17 82c7 4 19 4 26 0l3 10c-8 5-24 5-32 0z"/><path class="dl" d="M8 46L-7 60M8 46v28"/><path class="dr" d="M52 46l15 14M52 46v28"/></svg>
+        <button data-key="doorR" aria-pressed="false">Right door</button>
+      </div>
+      <button class="engine" data-key="engine" aria-pressed="false"><span>Engine</span><b>START</b></button>
+      <div class="pair">
+        <button data-key="lights" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5c-5 0-7 3-7 7s2 7 7 7c1-4 1-10 0-14zM14 7h7M14 12h7M14 17h7"/></svg>Lights</button>
+        <button data-key="horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3zM19.5 9v6"/></svg>Horn</button>
+      </div>
+      <div class="pair">
+        <button data-key="getIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6v16h-6M3 12h11m-4-4l4 4-4 4"/></svg>Get in</button>
+        <button data-key="getOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H5v16h6M10 12h11m-4-4l4 4-4 4"/></svg>Get out</button>
+      </div>
+      <div class="pad">
+        <button data-hold="up" aria-label="Drive forwards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
+        <button data-hold="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l12-7v14z"/></svg></button>
+        <button data-hold="down" aria-label="Brake, then reverse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
+        <button data-hold="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L7 5v14z"/></svg></button>
+        <button class="driftbtn" data-hold="drift">DRIFT</button>
+      </div>
+    </div>
+  </aside>
+
+  <p id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive <kbd>Space</kbd> drift <kbd>C</kbd> camera <kbd>E</kbd> get in or out <kbd>R</kbd> put the car back</p>
+  <script>
+    // opened as a file instead of through its server: say so instead of loading for ever
+    if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => { document.body.innerHTML = '<main style="max-width:34em;margin:16vh auto;padding:0 24px;font:18px/1.6 system-ui,sans-serif;color:#2a2320"><h1 style="font-size:28px;line-height:1.25">This page has to be started first</h1><p>Browsers don\'t load a 3D scene from a file. Open a terminal in the <b>gt3rs-drive</b> folder and run:</p><pre style="background:#2a2320;color:#fff;padding:14px 18px;border-radius:10px">npm run dev</pre><p>Then open the address it prints.</p></main>'; });
+  </script>
+</body>
+</html>
