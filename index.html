@@ -14,24 +14,38 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110f'/%3E%3Cpath d='M4 20c1-4 4-5 8-6 3-3 9-3 12 0 3 1 4 3 4 6H4z' fill='%23f0b400'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-C4qgmfNs.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dpl-bcJa.css">
+  <script type="module" crossorigin src="./assets/index-DkZVwnJd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BBkZlr_O.css">
 </head>
 <body>
   <canvas id="view" aria-label="3D view of the car. Drag to look around, scroll to zoom."></canvas>
 
-  <div id="loading" role="status"><div class="bar"><i id="bar"></i></div><p id="loadtext">Loading the car</p></div>
+  <div id="loading"><div class="bar"><i id="bar"></i></div><p id="loadtext" role="status">Loading the car</p><button id="start" hidden>Start</button><p id="turn">Turn your phone sideways for the best view</p></div>
 
-  <nav id="views" aria-label="Camera">
+  <nav id="views" aria-label="Camera and menu">
     <button data-view="orbit" aria-pressed="true">Orbit</button>
     <button data-view="chase" aria-pressed="false">Chase</button>
-    <button data-view="seat" aria-pressed="false" aria-label="Driver's seat"><span class="long">Driver's seat</span><span class="short">Seat</span></button>
+    <button data-view="seat" aria-pressed="false">Driver's seat</button>
     <button data-view="drone" aria-pressed="false">Drone</button>
-    <button data-view="low" aria-pressed="false" aria-label="Drift cam"><span class="long">Drift cam</span><span class="short">Low</span></button>
-    <button id="reset" aria-label="Put the car back at the start" title="Put the car back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13a7.7 7.7 0 1 0 2.3-6.6L4 9M4 4v5h5"/></svg></button>
-    <button id="mute" aria-pressed="false" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
+    <button data-view="low" aria-pressed="false">Drift cam</button>
+    <button id="keybtn" class="icon" aria-expanded="false" aria-controls="key" aria-label="Remote key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 6.5v.01M9.8 11h4.4M9.8 14.5h4.4"/></svg></button>
+    <button id="camera" class="icon" aria-label="Next camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h4L9 6h6l2 2.5h4V19H3z"/><circle cx="12" cy="13.5" r="3.4"/></svg></button>
+    <button id="reset" class="icon" aria-label="Put the car back on the road" title="Put the car back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13a7.7 7.7 0 1 0 2.3-6.6L4 9M4 4v5h5"/></svg></button>
+    <button id="mute" class="icon" aria-pressed="false" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
+    <button id="menubtn" class="icon" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
   </nav>
+
+  <section id="radio" aria-label="Car radio">
+    <button id="radioopen" aria-expanded="false" aria-controls="radiobox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Radio</button>
+    <div id="radiobox">
+      <div id="tube"><div id="player"></div></div>
+      <div id="tuner"><button id="station" title="Next station"><span id="stationname">Radio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button id="skip" class="icon" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM18.5 5v14"/></svg></button><button id="radiofold" class="icon" aria-label="Fold the radio away and pause the music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button></div>
+    </div>
+  </section>
 
   <section id="dash" aria-label="Speed and drift">
     <div class="speed"><b id="kmh">0</b><span>km/h</span></div>
@@ -42,6 +56,26 @@
   </section>
 
   <p id="status" role="status" aria-live="polite"></p>
+  <button id="go" hidden></button>
+
+  <div id="touch" aria-label="Driving controls">
+    <div id="steer" role="slider" aria-label="Steering" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><i id="knob"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+    <div id="pedals">
+      <button data-pedal="horn" aria-label="Horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3zM19.5 9v6"/></svg></button>
+      <button data-pedal="drift">DRIFT</button>
+      <button data-pedal="brake">Brake</button>
+      <button data-pedal="gas">Gas</button>
+    </div>
+  </div>
+
+  <aside id="menu" class="panel" aria-label="Menu" hidden>
+    <header><h2>Menu</h2><button class="icon" data-close aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <section id="radioset"><h3>Radio</h3><div id="stations" class="list"></div>
+      <form id="mine"><label for="minelink">Your YouTube playlist (public or unlisted)</label><div><input id="minelink" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste the link here"><button>Save</button></div><p id="mineinfo" role="status"></p></form></section>
+    <section><h3>Picture</h3><div class="two"><button id="light" aria-pressed="false">Light</button><button id="full" aria-pressed="false">Full</button></div><button id="speedtest">Speed test, 30 seconds</button><p id="speedresult" role="status"></p></section>
+    <section class="only-phone"><h3>Phone</h3><button id="fullscreen">Full screen</button><button id="install" hidden>Add to home screen</button><button id="reset2">Put the car back</button><button id="mute2" aria-pressed="false">Sound off</button></section>
+    <section class="small"><p>Fan project, not connected with Porsche. <a href="credits.txt" target="_blank" rel="noopener">Pictures and sounds</a></p><p>The radio plays through YouTube: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a></p></section>
+  </aside>
 
   <aside id="key" aria-label="Remote key">
     <button id="fold" aria-expanded="true" aria-controls="keybody" aria-label="Hide the remote key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
