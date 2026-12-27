@@ -1,7 +1,7 @@
 {
-  "name": "GT3 RS",
-  "short_name": "GT3 RS",
-  "description": "Drive a black 911 GT3 RS through India. Fan project, not connected with Porsche.",
+  "name": "RushHour 911",
+  "short_name": "RushHour 911",
+  "description": "Pick people up in Delhi and Noida and drive them home in a black 911 GT3 RS. Fan project, not connected with Porsche.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
