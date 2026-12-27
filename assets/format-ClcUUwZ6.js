@@ -1,0 +1,1 @@
+var e=1e3,t={a:-17,b:-11},n={a:34,b:22},r=e/3,i=6.4,a=`flats.builder.brick.plaster.market.old.glass.office.tower.state.bungalow.colonnade.shed.mall.school.side.plaster2.market2.tower2.roof.signs1.signs2.misc.strips.asphalt.concrete.hoards.stone`.split(`.`),o={neem:0,ashoka:1,peepal:2,palm:3,gulmohar:4,bush:5,flowers:6};export{n as a,o as i,a as n,t as o,r,e as s,i as t};
