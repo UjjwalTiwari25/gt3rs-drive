@@ -18,8 +18,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110f'/%3E%3Cpath d='M4 20c1-4 4-5 8-6 3-3 9-3 12 0 3 1 4 3 4 6H4z' fill='%23f0b400'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-DkZVwnJd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BBkZlr_O.css">
+  <script type="module" crossorigin src="./assets/index-De5IZOd9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dlz_n5hE.css">
 </head>
 <body>
   <canvas id="view" aria-label="3D view of the car. Drag to look around, scroll to zoom."></canvas>
@@ -33,6 +33,7 @@
     <button data-view="drone" aria-pressed="false">Drone</button>
     <button data-view="low" aria-pressed="false">Drift cam</button>
     <button id="keybtn" class="icon" aria-expanded="false" aria-controls="key" aria-label="Remote key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 6.5v.01M9.8 11h4.4M9.8 14.5h4.4"/></svg></button>
+    <button id="mapbtn" class="icon" aria-expanded="false" aria-controls="map" aria-label="Map and weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20"/></svg></button>
     <button id="camera" class="icon" aria-label="Next camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h4L9 6h6l2 2.5h4V19H3z"/><circle cx="12" cy="13.5" r="3.4"/></svg></button>
     <button id="reset" class="icon" aria-label="Put the car back on the road" title="Put the car back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13a7.7 7.7 0 1 0 2.3-6.6L4 9M4 4v5h5"/></svg></button>
     <button id="mute" class="icon" aria-pressed="false" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
@@ -40,11 +41,9 @@
   </nav>
 
   <section id="radio" aria-label="Car radio">
-    <button id="radioopen" aria-expanded="false" aria-controls="radiobox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Radio</button>
-    <div id="radiobox">
-      <div id="tube"><div id="player"></div></div>
-      <div id="tuner"><button id="station" title="Next station"><span id="stationname">Radio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button id="skip" class="icon" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM18.5 5v14"/></svg></button><button id="radiofold" class="icon" aria-label="Fold the radio away and pause the music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button></div>
-    </div>
+    <button id="radioon" class="icon" aria-pressed="true" aria-label="Radio on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <button id="radioopen" aria-expanded="false" aria-controls="music" aria-label="Music page"><b id="stationname"></b><span id="song"></span></button>
+    <button id="station" class="icon" aria-label="Next song or station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM18.5 5v14"/></svg></button>
   </section>
 
   <section id="dash" aria-label="Speed and drift">
@@ -55,6 +54,7 @@
     <p id="note">Fan project, not connected with Porsche</p>
   </section>
 
+  <div id="fade"></div>
   <p id="status" role="status" aria-live="polite"></p>
   <button id="go" hidden></button>
 
@@ -68,13 +68,25 @@
     </div>
   </div>
 
+  <aside id="map" class="panel" aria-label="Map and weather" hidden>
+    <header><h2>Map</h2><button class="icon" data-close aria-label="Close the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <canvas id="mapview" width="640" height="640" aria-hidden="true"></canvas>
+    <section><h3>Drive to</h3><div id="places" class="two"></div></section>
+    <section><h3>Weather</h3><div id="weathers" class="two"></div></section>
+  </aside>
+
+  <aside id="music" class="panel" aria-label="Music" hidden>
+    <header><h2>Music</h2><button class="icon" data-close aria-label="Close the music page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <section><button id="musicon" aria-pressed="true">Radio is on</button><label class="slide" for="musicvol">Volume <input id="musicvol" type="range" min="0" max="100"></label><button id="musicout" aria-pressed="false">Play in outside views too</button></section>
+    <section><h3>My songs</h3><div id="songs" class="list"></div><button id="addsongs">Add songs from this device</button><input id="songfiles" type="file" accept="audio/*" multiple hidden><p>They stay on this device and play without internet.</p></section>
+    <section><h3>Radio stations</h3><div id="stations" class="list"></div><form id="find"><label for="findtext">Find another station</label><div><input id="findtext" type="search" autocomplete="off" placeholder="Bhojpuri, Punjabi, Mirchi"><button>Find</button></div></form><div id="found" class="list" role="status"></div></section>
+  </aside>
+
   <aside id="menu" class="panel" aria-label="Menu" hidden>
     <header><h2>Menu</h2><button class="icon" data-close aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-    <section id="radioset"><h3>Radio</h3><div id="stations" class="list"></div>
-      <form id="mine"><label for="minelink">Your YouTube playlist (public or unlisted)</label><div><input id="minelink" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste the link here"><button>Save</button></div><p id="mineinfo" role="status"></p></form></section>
     <section><h3>Picture</h3><div class="two"><button id="light" aria-pressed="false">Light</button><button id="full" aria-pressed="false">Full</button></div><button id="speedtest">Speed test, 30 seconds</button><p id="speedresult" role="status"></p></section>
     <section class="only-phone"><h3>Phone</h3><button id="fullscreen">Full screen</button><button id="install" hidden>Add to home screen</button><button id="reset2">Put the car back</button><button id="mute2" aria-pressed="false">Sound off</button></section>
-    <section class="small"><p>Fan project, not connected with Porsche. <a href="credits.txt" target="_blank" rel="noopener">Pictures and sounds</a></p><p>The radio plays through YouTube: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a></p></section>
+    <section class="small"><p>Fan project, not connected with Porsche. <a href="credits.txt" target="_blank" rel="noopener">Pictures and sounds</a></p><p>Radio stations come live from their own servers, found through <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a>.</p></section>
   </aside>
 
   <aside id="key" aria-label="Remote key">
@@ -90,7 +102,6 @@
         <svg viewBox="0 0 60 116" aria-hidden="true"><path d="M30 3c12 0 19 4 21 15 1 9 0 16 1 26 1 11 2 19 1 34-1 20-4 34-23 34S8 98 7 78c-1-15 0-23 1-34 1-10 0-17 1-26C11 7 18 3 30 3z"/><path d="M14 40c8-5 24-5 32 0l-4 12c-6-3-18-3-24 0zM17 82c7 4 19 4 26 0l3 10c-8 5-24 5-32 0z"/><path class="dl" d="M8 46L-7 60M8 46v28"/><path class="dr" d="M52 46l15 14M52 46v28"/></svg>
         <button data-key="doorR" aria-pressed="false">Right door</button>
       </div>
-      <button class="engine" data-key="engine" aria-pressed="false"><span>Engine</span><b>START</b></button>
       <div class="pair">
         <button data-key="lights" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5c-5 0-7 3-7 7s2 7 7 7c1-4 1-10 0-14zM14 7h7M14 12h7M14 17h7"/></svg>Lights</button>
         <button data-key="horn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3zM19.5 9v6"/></svg>Horn</button>
@@ -99,17 +110,10 @@
         <button data-key="getIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6v16h-6M3 12h11m-4-4l4 4-4 4"/></svg>Get in</button>
         <button data-key="getOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H5v16h6M10 12h11m-4-4l4 4-4 4"/></svg>Get out</button>
       </div>
-      <div class="pad">
-        <button data-hold="up" aria-label="Drive forwards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 12H5z"/></svg></button>
-        <button data-hold="left" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l12-7v14z"/></svg></button>
-        <button data-hold="down" aria-label="Brake, then reverse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L5 7h14z"/></svg></button>
-        <button data-hold="right" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12L7 5v14z"/></svg></button>
-        <button class="driftbtn" data-hold="drift">DRIFT</button>
-      </div>
     </div>
   </aside>
 
-  <p id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive <kbd>Space</kbd> drift <kbd>C</kbd> camera <kbd>E</kbd> get in or out <kbd>R</kbd> put the car back</p>
+  <p id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive <kbd>Space</kbd> drift <kbd>E</kbd> get in or out <kbd>F</kbd> engine <kbd>C</kbd> camera <kbd>R</kbd> put the car back</p>
   <script>
     // opened as a file instead of through its server: say so instead of loading for ever
     if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => { document.body.innerHTML = '<main style="max-width:34em;margin:16vh auto;padding:0 24px;font:18px/1.6 system-ui,sans-serif;color:#2a2320"><h1 style="font-size:28px;line-height:1.25">This page has to be started first</h1><p>Browsers don\'t load a 3D scene from a file. Open a terminal in the <b>gt3rs-drive</b> folder and run:</p><pre style="background:#2a2320;color:#fff;padding:14px 18px;border-radius:10px">npm run dev</pre><p>Then open the address it prints.</p></main>'; });
