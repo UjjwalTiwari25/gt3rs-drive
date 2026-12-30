@@ -5,4 +5,5 @@ Sky and surface pictures: polyhaven.org (CC0).
 Libraries: three.js and Rapier, see licenses.md. The model decoder is part of meshoptimizer, Copyright (C) 2016-2026 Arseny Kapoulkine, MIT License (same terms as three.js).
 Map of Delhi and Noida: © OpenStreetMap contributors, openstreetmap.org/copyright, Open Database License (ODbL). The roads, buildings, rivers and parks of the game are made from this data; missing houses are filled in.
 Lettering on shops and signs: Baloo 2 and Yatra One, SIL Open Font License.
+Numbers for speed and rupees: Barlow Condensed (subset), SIL Open Font License (fonts/OFL.txt).
 Radio stations: found through radio-browser.info, played live from their own servers. The music belongs to its owners.
